@@ -7,6 +7,7 @@ const CategoryTabs = ({categories, activeCategory, onSelectCategory}) => {
     <div className="tabs">
       {categories.map(category => (
         <button
+          role="button"
           type="button"
           key={category.menu_category}
           className={activeCategory === category.menu_category ? 'active' : ''}

@@ -1,3 +1,4 @@
+/* General Reset */
 * {
   box-sizing: border-box;
 }
@@ -9,13 +10,13 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #fafafa;
 }
 
 .app-container {
   max-width: 1100px;
   margin: 0 auto;
   padding: 12px;
-  background: #fafafa;
 }
 
 /* Header */
@@ -26,38 +27,30 @@ body {
   padding: 8px 6px;
   border-bottom: 1px solid #eee;
   margin-bottom: 12px;
+  background-color: white;
 }
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.restaurant-name {
+
+.header h1 {
   font-size: 24px;
   font-weight: 700;
 }
-.my-orders {
-  margin: 0 4px 0 0;
+
+.orders {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.cart {
-  position: relative;
+
+button[aria-label='cart'] {
+  font-size: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
 }
-.cart-icon {
-  color: #444;
-}
-.cart-count {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  background: #ff5b4a;
-  color: white;
+
+.orders span {
   font-weight: 700;
-  width: 22px;
-  height: 22px;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  font-size: 12px;
+  font-size: 16px;
 }
 
 /* Tabs */
@@ -65,12 +58,11 @@ body {
   margin: 12px 0;
   overflow-x: auto;
   border-bottom: 1px solid #eee;
-}
-.tabs-inner {
   display: flex;
   gap: 8px;
 }
-.tab {
+
+.tabs button {
   background: transparent;
   border: none;
   padding: 10px 14px;
@@ -80,21 +72,20 @@ body {
   white-space: nowrap;
   border-bottom: 3px solid transparent;
 }
-.tab.active {
+
+.tabs button.active {
   color: #d94c4c;
   font-weight: 700;
   border-bottom-color: #d94c4c;
 }
 
-/* Menu list */
-.menu-list {
+/* Dish List */
+.dish-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding-bottom: 28px;
 }
 
-/* Dish card */
 .dish-card {
   display: flex;
   justify-content: space-between;
@@ -105,38 +96,19 @@ body {
   background: white;
   border: 1px solid #ddd;
 }
-.dish-left {
-  flex: 1;
-  min-width: 0;
-}
-.dish-right {
-  width: 160px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-}
 
-.dish-name {
+.dish-info h1 {
   font-size: 18px;
   margin-bottom: 6px;
   font-weight: 700;
 }
-.dish-price {
-  font-weight: 700;
-  margin-bottom: 8px;
+
+.dish-info p {
+  margin: 4px 0;
+  color: #555;
 }
-.dish-desc {
-  color: #9b9b9b;
-  margin-bottom: 8px;
-}
-.calories {
-  color: #f59e0b;
-  font-weight: 700;
-  text-align: right;
-  font-size: 14px;
-}
-.dish-image {
+
+.dish-img {
   width: 120px;
   height: 90px;
   object-fit: cover;
@@ -144,70 +116,188 @@ body {
   border: 1px solid #eee;
 }
 
-.dish-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 8px 0;
+button[type='button'] {
+  cursor: pointer;
 }
-.qty-btn {
-  width: 36px;
-  height: 36px;
-  background: #2a8d3a;
+
+/* ADD TO CART Button */
+.dish-card button {
+  background-color: #2a8d3a;
   color: white;
   border: none;
-  border-radius: 18px;
-  font-size: 20px;
-  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 600;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  margin-top: 8px;
 }
-.qty-count {
-  min-width: 28px;
-  text-align: center;
-  font-weight: 700;
+
+.dish-card button:hover {
+  background-color: #248531;
 }
+
 .customizations {
   color: #6b21a8;
   margin-top: 6px;
 }
+
 .not-available {
   color: #d23a3a;
-  margin-top: 6px;
+  font-weight: 600;
 }
 
-.loader {
-  padding: 24px;
+/* Cart Page */
+.cart-container {
+  padding: 16px;
+  background: white;
+  border-radius: 6px;
+  margin: 12px;
+}
+
+.cart-container button {
+  background-color: #e63946;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background-color: #fff;
+}
+
+.cart-item img {
+  width: 100px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cart-item h1 {
+  font-size: 18px;
+  font-weight: 600;
+  flex: 1;
+  margin-left: 12px;
+}
+
+.cart-item div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-item button {
+  background-color: #2a8d3a;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Empty Cart */
+.empty-cart {
   text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-cart img {
+  width: 250px;
+  margin-bottom: 12px;
+}
+
+.empty-cart p {
+  font-size: 18px;
+  color: #555;
+  font-weight: 600;
+}
+
+/* Login Page */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f9fafb;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  padding: 32px;
+  border-radius: 8px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+  width: 320px;
+}
+
+.login-container label {
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: #444;
+}
+
+.login-container input {
+  margin-bottom: 16px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.login-container button {
+  padding: 10px;
+  background-color: #2a8d3a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.login-container p {
+  color: #d23a3a;
+  font-weight: 600;
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Loader */
+.loader {
+  text-align: center;
+  padding: 40px;
   font-weight: 700;
 }
 
 /* Responsive */
 @media (max-width: 720px) {
-  .app-container {
-    padding: 8px;
-  }
   .dish-card {
     flex-direction: column;
     align-items: stretch;
   }
-  .dish-right {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cart-item img {
     width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
+    height: auto;
   }
-  .dish-image {
-    width: 90px;
-    height: 70px;
-  }
-  .restaurant-name {
-    font-size: 20px;
-  }
-  .tab {
-    font-size: 15px;
-    padding: 10px 8px;
+  .login-container form {
+    width: 90%;
   }
 }
